@@ -1,0 +1,181 @@
+<!DOCTYPE html> <!-- I need this so the browser renders the page in standars mode -->
+<html lang="en"> <!-- I set this to English for the screen readers and browser tools -->   
+
+    <head>
+        <meta charset="UTF-8"> <!-- I use this so special characters are displayed properly -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- I added this so the page scales properly on mobile -->
+        <title>About — Code Brew Coffee</title> <!-- This is basically what shows up in the browser tab -->
+        <link rel="stylesheet" href="css/style.css"> <!-- I linked my external CSS file here -->
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" /> <!-- I linked the Leaflet CSS here so the interactive map renders with its default styling -->
+    </head>
+    <body>
+
+        <!-- I gave this an id so that script.js can find it for the scroll effect-->
+        <nav id="navbar">
+            <a href="index.html" class="nav-logo"> <!-- This is where I linked the logo back to the home page -->
+                <img src="images/logo.png" alt="Code Brew Coffee" class="logo-img">
+            </a>
+
+            <!-- I wrote this as a list since it's a list of pages and is repeated on every page -->
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services & Menu </a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+            </ul>
+        </nav>
+
+        <!-- This is a smaller banner than my home page hero, the margin-top in my CSS pushes this below the navbar -->
+        <section class="page-hero">
+            <div class="page-hero-content">
+                <span class="est-label">Our Story</span> <!-- I reuse the same est-label styling as my home page -->
+                <h1 class="fade-in">About Code Brew</h1>
+                <p class="fade-in">Some stories are written. Ours is brewed.</p>
+            </div>
+        </section>
+
+        <!-- This starts off invisible, my animateGoldLines() function in script.js adds "visible" once this scrolls into view, which makes the line grow from 0 to full width -->
+            <div class="gold-line-divider">
+                <div class="gold-line-fill">
+                </div>
+            </div>
+
+            
+            <section class="our-story">
+                <div class="story-inner">
+                    <span class="section-label">The Beginning</span>
+                    <h2 class="section-title fade-in">Our Story</h2>
+                    <div id="history-container" class="story-text fade-in"> <!-- I leave this empty on purpose, my loadHistory() function in script.js fetches the company history from the server and inserts it here at runtime -->
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- This starts off invisible, my animateGoldLines() function in script.js adds "visible" once this scrolls into view, which makes the line grow from 0 to full width -->
+            <div class="gold-line-divider">
+                <div class="gold-line-fill">
+                </div>
+            </div>
+
+            <!-- This displays a vertical timeline showing the company's milestones -->
+            <section class="timeline-section">
+                <span class="section-label">Milestones</span>
+                <h2 class="section-title fade-in">Our Journey</h2>
+
+                <div class="timeline"> <!-- I let my CSS draw the vertical line down the center with ::before -->
+                    
+                    <div class="tl-item"> <!-- This is the first div inside .timeline, so by default it gets my left-side styling -->
+                        <div class="tl-content fade-in">
+                            <div class="tl-year">2018</div>
+                            <p>Code Brew Founded in Dubai Media City</p>
+                        </div>
+                    </div>
+
+                   <div class="tl-item"> <!-- This is the second div inside .timeline, so my :nth-child(even) rule flips it on the right and so on for the rest of the divs!-->
+                        <div class="tl-content fade-in">
+                            <div class="tl-year">2020</div>
+                            <p>Opened second branch in Downtown Dubai</p>
+                        </div>
+                    </div>
+
+                    <div class="tl-item">
+                        <div class="tl-content fade-in">
+                            <div class="tl-year">2022</div>
+                            <p>Opened third branch in Dubai Mall</p>
+                        </div>
+                    </div>
+
+                    <div class="tl-item">
+                        <div class="tl-content fade-in">
+                            <div class="tl-year">2023</div>
+                            <p>Opened fourth branch in University City, Sharjah</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- The same gold divider that is repeated between sections -->
+            <div class="gold-line-divider">
+                <div class="gold-line-fill">
+                </div>
+            </div>
+
+            <!-- This section shows an interactive map with custom pins marking all four Code Brew Coffee branch locations -->
+            <section class="map-section">
+                <span class="section-label">Locations</span>
+                <h2 class="section-title fade-in">Find Us</h2>
+                <p class="map-subtitle">Click on our location to get in touch.</p>
+                <div id="map" style="width: 100%; height: 380px; border-radius: 8px; margin-top: 24px;"></div>
+             </section>
+        
+            <!-- This has the same footer as index.html -->
+            <footer>
+                <div class="footer-col">
+                    <a href="index.html">
+                        <img src="images/logo.png" alt="Code Brew Coffee" class="footer-logo">
+                    </a>
+                    <h4>Code Brew</h4>
+                    <p>Where Code Meets Coffee</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services & Menu</a>
+                    <a href="team.html">Team</a>
+                    <a href="feedback.html">Feedback</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>info@codebrew.ae</p>
+                    <p>+971 4 000 0000</p>
+                </div>
+
+                <div class="footer-copy">
+                    &copy; 2026 Code Brew Coffee. All rights reserved.
+                </div>
+        </footer>
+
+    <!-- I put this script at the bottom so the map div above loads first before Leaflet tries to initialise the map -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+    var map = L.map('map', {zoomControl: true}).setView([25.2048, 55.2708], 10);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '© OpenStreetMap © CARTO',
+        subdomains: 'abcd'
+    }).addTo(map);
+
+    var pinIcon = L.divIcon({         
+        className: '',
+        html: `<svg width="32" height="44" viewBox="0 0 32 44" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 0 C7.163 0 0 7.163 0 16 C0 28 16 44 16 44 C16 44 32 28 32 16 C32 7.163 24.837 0 16 0 Z"
+                fill="#1a0e08" stroke="#c8883a" stroke-width="2"/>
+            <circle cx="16" cy="16" r="6" fill="#c8883a"/>
+        </svg>`,
+        iconSize: [32, 44],
+        iconAnchor: [16, 44],
+        popupAnchor: [0, -44]
+    });
+
+    L.marker([25.0951, 55.1568], {icon: pinIcon})
+    .addTo(map)
+    .bindPopup('<strong>Code Brew</strong><br>Media City Dubai');
+
+L.marker([25.1972, 55.2744], {icon: pinIcon})
+    .addTo(map)
+    .bindPopup('<strong>Code Brew</strong><br>Downtown Dubai');
+
+L.marker([25.1985, 55.2796], {icon: pinIcon})
+    .addTo(map)
+    .bindPopup('<strong>Code Brew</strong><br>Dubai Mall');
+
+L.marker([25.2854, 55.4778], {icon: pinIcon})
+    .addTo(map)
+    .bindPopup('<strong>Code Brew</strong><br>University City Sharjah');
+    // added a pin for each location, coordinates pinpoint them
+</script>
+    <script src="js/script.js"></script>
+    </body>
+</html>

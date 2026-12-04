@@ -1,0 +1,124 @@
+<!DOCTYPE html> <!-- I need this so the browser renders the page in standars mode -->
+<html lang="en"> <!-- I set this to English for the screen readers and browser tools -->   
+
+    <head>
+        <meta charset="UTF-8"> <!-- I use this so special characters are displayed properly -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- I added this so the page scales properly on mobile -->
+        <title>Code Brew Coffee</title> <!-- This is basically what shows up in the browser tab -->
+        <link rel="stylesheet" href="css/style.css"> <!-- I linked my external CSS file here -->
+    </head>
+    <body>
+
+        <!-- I gave this an id so that script.js can find it for the scroll effect-->
+        <nav id="navbar">
+
+            <a href="index.html" class="nav-logo"> <!-- This is where I linked the logo back to the home page -->
+                <img src="images/logo.png" alt="Code Brew Coffee" class="logo-img">
+            </a>
+
+            <!-- I wrote this as a list since it's a list of pages and is repeated on every page -->
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services & Menu</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+            </ul>
+        </nav>
+
+        
+        <section class="hero"> <!-- The full screen, which is the first thing that visitors see -->
+
+             <img src="images/hero-bg.jpg" alt="Code Brew interior" class="hero-image"> <!-- I position and overlay this in my CSS making sure the photo sits on the right side -->
+            <div class="hero-content"> <!-- I wrap the text here so that it sits above the photo -->
+
+                <span class="est-label">Est. 2018</span> <!-- This shows as --- Est. 2018 ---, which then my CSS draws the gold lines on either side using ::before and ::after -->
+                
+                <h1 id="typewriter-text"></h1> <!--I leave this empty since my typeWriter() function in script.js types it out letter by letter -->
+                <p class="fade-in">Delicious enough to crave through a screen!</p> <!-- I fade this in slightly after the heading -->
+                <a href="about.html" class="btn-primary fade-in">Our Story</a> <!-- I link this to my about page -->
+            </div>
+        </section>
+
+        <!-- This starts off invisible, my animateGoldLines() function in script.js adds "visible" once this scrolls into view, which makes the line grow from 0 to full width -->
+        <div class="gold-line-divider">
+            <div class="gold-line-fill">
+            </div>
+        </div>
+
+        <!-- This makes two columns, putting the image on the left and text on the right, I break up the rhythm here after the full width hero -->
+        <section class="about-preview">
+            <div class="about-preview-img fade-in">
+                <img src="images/about-img.jpg" alt="Inside Code Brew Cafe">
+            </div>
+
+            <div class="about-preview-text fade-in">
+                <!-- The small gold label I use above the heading -->
+                <span class="section-label">Our Cafe</span> 
+                <h2>A Little About Us</h2>
+                <p>
+                    Founded in 2018 by four computer science students, 
+                    Code Brew has grown into four branches across Dubai and Sharjah, 
+                    where coffee and code come together to fuel both minds and ideas.
+                </p>
+                <a href="about.html" class="btn-secondary">Read Our Story</a>
+            </div>
+        </section>
+
+        <!-- The same gold divider that is repeated between sections -->
+        <div class="gold-line-divider">
+            <div class="gold-line-fill">
+            </div>
+        </div>
+
+        <!-- I leave the inner div empty on purpose since loadAwards() function in script.js builds it from the server -->
+        <section class="awards-section">
+            <span class="section-label">Recognition</span>
+            <h2 class="section-title fade-in">Awards &amp; Honors</h2>
+            <div id="awards-container" class="awards-grid"> <!-- my loadAwards() function targets this exact id -->
+
+            </div>
+        </section>
+
+        <!-- same ideas as awards, I leave this empty for the loadTestimonials() in the script.js to fill -->
+        <section class="testimonials-section">
+            <span class="section-label">What Our Customers Say</span>
+            <h2 class="section-title fade-in">Testimonials</h2>
+            <div id="testimonials-container" class="testimonials-grid"> <!-- my loadTestimonials() function targets this specific id-->
+
+            </div>
+        </section>
+
+
+        <footer> <!-- I use the same footer accross every page on the site -->
+            <div class="footer-col"> <!-- This is the first column specifying the brand and identity -->
+                <a href="index.html">
+                    <img src="images/logo.png" alt="Code Brew Coffee" class="footer-logo">
+                </a>
+                <h4>Code Brew</h4>
+                <p>Where Code Meets Coffee</p>
+            </div>
+            <div class="footer-col"> <!-- This is the second column that repeats the nav links -->
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services & Menu</a>
+                <a href="team.html">Team</a>
+                <a href="feedback.html">Feedback</a>
+            </div>
+
+            <div class="footer-col"> <!-- This is the third column which displays the contact details -->
+                <h4>Contact</h4>
+                <p>info@codebrew.ae</p>
+                <p>+971 4 000 0000</p>
+            </div>
+            
+            <div class="footer-copy"> <!-- I stretch this full width below the three columns in my CSS -->
+                &copy; 2026 Code Brew Coffee. All rights reserved.
+            </div>
+        </footer>
+        
+        <script src="js/script.js"></script> <!-- I put this at the end so all my HTML above loads first -->
+    </body>
+    
+</html>

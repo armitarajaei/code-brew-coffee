@@ -1,0 +1,887 @@
+/* I use @import to pull in the Lato font straight from Google Fonts, this has to go at the
+   very top of the file before any other CSS rules or the browser will ignore it */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap');
+
+/* I use :root here to declare my color and font variable, :root targets the entire document,
+   so anything that I declare inside it with -- is available everywhere else in this file through
+   var(--name), meaning if I want to change a color later, I only have to change it once here
+   instead of looking for it in every place I used that hex code */
+:root {
+    --bg-main: #1a0e08; /* the main page background, dark espresso */
+    --bg-deep: #120a04; /* slightly darker, I used for cards and sections */
+    --bg-footer: #0f0804; /* darkest shade, I used for the footer */
+    --gold: #c8883a; /* the amber gold I used for accents throughout */
+    --text-light: #f0e0c0; /* the warm cream white for headings */
+    --text-mid: #a07850; /* the muted warm brown for body text */
+    --text-muted: #5a3a2a; /* very muted, less visible than --text-mid, I used for footer links */
+    --border: #3d1f0a; /* dark warm color I used for borders and dividers */
+    --font-serif: Georgia, serif; /* I use this for all headings */
+    --font-sans: 'Lato', sans-serif; /* I use this for body text and nav links */
+    --speed: 0.4s ease; /* the standard transition speed that I used on the hover effects */
+}
+
+/* I remove default browser margin and padding from every element here */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* I do this so the padding/border are included inside the width, not on top of it */
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-main);
+    color: var(--text-mid);
+    line-height: 1.8; /* I add this for a bit of space between lines */
+}
+
+/* I apply serif to all headings here */
+h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+}
+
+a { text-decoration: none; } /* I remove the default underline on links */
+img { max-width: 100%; display: block; } /* I stop images from overflowing and remove the small gaps under them */
+
+/* I control how large my logo image appears in the navbar */
+.logo-img {
+    height: 45px; width: auto;
+}
+
+/* I keep the navbar fixed at the top when scrolling, z-index just makes sure that it sits above everything else on the page! */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between; /* I put my logo on the left and the links on the right */
+    align-items: center; /* I vertically center everything inside the navbar */
+    padding: 16px 48px;
+    background: rgba(26, 14, 8, 0.9); /* I start this as semi-transparent */
+    border-bottom: 1px solid var(--border);
+    transition: background var(--speed);
+}
+
+/* my JavaScript adds this class on scroll, it makes the navbar fully solid */
+nav.scrolled { background: var(--bg-main);}
+
+.nav-links {
+    list-style: none; /* I remove the default bullet points */
+    display: flex; /* I line these up horizontally instead of stacked */
+    gap: 32px;
+}
+
+/* position: relative is needed so my ::after underline positions correctly */
+.nav-links a {
+    color: var(--text-muted); 
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 4px; /* I leave a small gap below the text so the underline doesn't overlay it */
+    transition: color var(--speed);
+}
+
+.nav-links a:hover {
+    color: var(--gold); /* I turn this gold on hover */
+}
+
+/* my gold underline slides in from the left on hover */
+.nav-links a::after {
+    content: ''; /* ::after creates this gold bar purely thorugh CSS, with no extra tag in my HTML, but it needs a content property (even an empty one) or the browser won't render it at all */
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0; /* for it to look invisible at first, I start this off at zero width */
+    height: 1px;
+    background: var(--gold);
+    transition: width var(--speed); 
+}
+
+.nav-links a:hover::after { width: 100%; } /* I grow this to full width on hover */
+
+/* my Est. 2018 label with gold lines on either side */
+/* the ::before and ::after automatically draw the lines for me */
+.est-label {
+    display: flex;
+    align-items: center; /* I vertically center the lines with the text */
+    gap: 10px; /* this gives space between the line and text on either side */
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    width: fit-content; /* I keep this only as wide as it needs to be, not for the full row */
+}
+
+.est-label::before, .est-label::after {
+    content: '';
+    display: block;
+    width: 30px; /* I keep both gold lines at the same fixed length */
+    height: 1px;
+    background: var(--gold);
+}
+
+/* I use this small gold label above my section headings */
+.section-label {
+    display: block;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+/* This is the full screen banner */
+.hero {
+    height: 100vh; /* for 100% of the visible browser window height */
+    position: relative; /* I need this so I can position the photo and overlay inside it */
+    display: flex;
+    align-items: center; /* I vertically center the hero-content */
+    overflow: hidden; /* cuts off anything that goes outside this section's edges */
+    background: var(--bg-deep); /* the fallback color that is shown before/around the image */
+}
+
+/* I position my coffee shop photo on the right side of the hero */
+.hero-image {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 100%; /* I only let the photo cover the right side of the section by 60% */
+    height: 100%;
+    object-fit: cover; /* I use this to fill the box without distorting the image */
+    opacity: 0.56; /* I make this slightly transparent so it blends with the overlay below */
+}
+
+/* my dark gradient fades from solid on the left to transparent on the right */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(18,10,4,0.98) 0%,
+        rgba(18,10,4,0.85) 45%,
+        rgba(18,10,4,0.40) 70%,
+        transparent 100%
+    );
+    z-index: 1; /* I keep this above the photo but below my text */
+}
+
+/* z-index: 2 puts my text above the overlay */
+.hero-content {
+    position: relative; /* I need this for my z-index to actually work */
+    z-index: 2;
+    padding-left: 6%;
+    max-width: 750px; /* I stop my text from stretching too wide on large screens */
+}
+
+/* my typewriter heading with blinking gold cursor */
+#typewriter-text {
+    display: inline-block; /* I use this so the cursor follows the text instead of sitting at a fixed spot */
+    font-size: 52px;
+    font-style: italic;
+    color: var(--text-light);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    border-right: 3px solid var(--gold); /* this acts as my blinking cursor */
+    white-space: nowrap; /* normally text breaks onto a new line once it runs out of space, this stops that and forces it to stay on one line */
+    overflow: hidden;
+    animation: blink 0.7s step-end infinite;
+}
+
+/* I use @keyframes to define my own custom animation called "blink", once I've defined it here,
+   I can call it by name in the animation property, which I do on #typewriter-text above,
+   the 50% inside this block means "halfway through the animation", so this rule only kicks in at
+   the midpoint of every cycle  */
+@keyframes blink {
+    50% {
+        border-color: transparent; /* this is what makes the cursor flash on and off */
+    }
+}
+
+.hero-content p {
+    font-size: 16px;
+    color: var(--text-mid);
+    margin-bottom: 32px;
+}
+
+/* transparent button, turns solid gold on hover */
+.btn-primary {
+    display: inline-block;
+    background: transparent; /* I start this see-through by default */
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 10px 28px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: background var(--speed), color var(--speed);
+}
+
+.btn-primary:hover {
+    background: var(--gold); color: var(--bg-main); /* I fill this solid gold with dark text on hover */
+}
+
+/* solid gold button I use for secondary actions */
+.btn-secondary {
+    display: inline-block;
+    background: var(--gold); /* this one's already solid by default, unlike btn-primary */
+    color: var(--bg-main);
+    padding: 10px 24px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: background var(--speed);
+}
+
+.btn-secondary:hover {
+    background: var(--text-light); color: var(--bg-main); /* I lighten this slightly on hover */
+}
+
+/* my gold line divider that draws itself in on scroll*/
+.gold-line-divider {
+    width: 100%;
+    height: 1px; /* thin background line shown before my gold fill animates in */
+    background: var(--border);
+    position: relative; /* I need this so gold-line-fill can position itself inside */
+    overflow: hidden;
+}
+
+.gold-line-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0; /* this starts with zero width, my JS adds a class that triggers my CSS transition to grow this to full width */
+    background: var(--gold);
+    transition: width 1.2s ease;
+}
+
+.gold-line-divider.visible .gold-line-fill {
+    width: 100%; /* my JS adds "visible" to the parent, and this is what grows the fill */
+}
+
+/* image and text side by side using flexbox */
+.about-preview {
+    display: flex;
+    align-items: center; /* I vertically center the image and text relative to each other */
+    gap: 64px;
+    padding: 80px 6%;
+    background: var(--bg-deep);
+}
+
+.about-preview-img {
+    width: 45%; /* I let the image take up 45% of the row's width */
+    flex-shrink: 0; /* I stop flexbox from shrinking this column if space gets tight */
+}
+
+/* object-fit: the cover fills the box without stretching the image */
+.about-preview-img img {
+    width: 100%;
+    height: 350px; /* I keep this fixed so the image area stays consistent */
+    object-fit: cover;
+}
+
+.about-preview-text { flex: 1; } /* I let this grow to fill the remaining space next to the image */
+
+.about-preview-text h2 {
+    font-size: 32px;
+    font-style: italic;
+    color: var(--text-light);
+    margin-bottom: 16px;
+    margin-top: 8px;
+}
+
+.about-preview-text p {
+    color: var(--text-mid);
+    margin-bottom: 32px;
+    line-height: 1.8;
+}
+
+.awards-section {
+    padding: 80px 6%;
+    background: var(--bg-deep);
+    text-align: center; /* I center my section-label and heading here */
+}
+
+.section-title {
+    font-size: 32px;
+    font-style: italic;
+    color: var(--text-light);
+    margin-bottom: 48px;
+}
+
+/* I stack my award cards vertically rather side by side */
+.awards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 600px; /* I stop the cards from getting too wide on large screens */
+    margin: 0 auto; /* I center this whole block horizontally */
+    text-align: left; /* I reset the centering from .awards-section here */
+}
+
+.award-card {
+    border-left: 3px solid var(--gold); /* thick colored edge on the left of each card */
+    padding: 16px 24px;
+    background: rgba(200, 136, 58, 0.06); /* I use a subtle gold tint here */
+    border-radius: 0 6px 6px 0; /* I only round the right corners since the left already has the border */
+    transition: background var(--speed);
+}
+
+.award-card:hover {
+    background: rgba(200, 136, 58, 0.12); /* I make this slightly more visible on hover */
+}
+
+.award-card h3 {
+    color: var(--text-light);
+    font-size: 14px;
+    font-style: italic;
+    font-family: var(--font-serif);
+    margin-bottom: 4px;
+}
+
+.award-card p {
+    color: var(--text-mid);
+    font-size: 13px;
+}
+
+/* my testimonials section */
+.testimonials-section {
+    padding: 80px 6%;
+    background: var(--bg-main);
+    text-align: center;
+}
+
+.testimonials-grid {
+    display: flex;
+    flex-direction: column; /* full width cards read better as a list than squeezed into columns  */
+    gap: 14px;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.testimonial-card {
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold); /* I reuse the same left border accent as my award cards */
+    border-radius: 0 6px 6px 0;
+    padding: 18px 24px;
+}
+
+.testimonial-quote {
+    color: var(--text-mid);
+    font-size: 13px;
+    line-height: 1.6;
+    font-style: italic; /* this reads more like a genuine quote */
+    margin-bottom: 8px;
+}
+
+
+/* my three column footer using flexbox */
+footer {
+    background: var(--bg-deep);
+    padding: 64px 6% 40px;
+    display: flex;
+    flex-wrap: wrap; /* I let columns drop onto a new line on small screens */
+    gap: 48px;
+    border-top: 2px solid var(--gold);
+}
+
+.footer-col {
+    flex: 1; /* each column takes an equal share of the width */
+    min-width: 150px; /* I stop columns from becoming too narrow */
+    color: var(--text-muted);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-logo {
+    height: 48px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+footer h4 {
+    font-family: var(--font-serif);
+    color: var(--gold);
+    font-size: 16px;
+    margin-bottom: 16px;
+    font-style: italic;
+}
+
+footer p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 4px;
+}
+
+footer a {
+    color: var(--text-muted);
+    display: block; /* I stack each link onto its own line */
+    margin-bottom: 8px;
+    font-size: 14px;
+    transition: color var(--speed);
+}
+
+footer a:hover {
+    color: var(--gold);
+}
+
+/* my copyright line at the bottom */
+.footer-copy {
+    width: 100%;
+    flex-basis: 100%; /* I push this onto its own line below the three columns */
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-mid);
+    border-top: 1px solid #1f1008;
+    padding-top: 24px;
+    margin-top: 8px;
+}
+
+/* smaller banner for my about page, the margin-top: 70px stops the navbar from hiding the content */
+.page-hero {
+    height: 400px; /* much shorter than my home page's full 100vh hero */
+    background-image: url('../images/hero-bg.jpg'); /* I reuse the same photo as my home hero */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 70px;
+}
+
+/* dark overlay so that my texts stay readable */
+.page-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(18,10,4,0.75);
+}
+
+/* z-index puts my text above the overlay */
+.page-hero-content {
+    position: relative;
+    z-index: 1;
+    color: var(--text-light);
+}
+
+.page-hero-content h1 {
+    font-size: 43px;
+    font-style: italic;
+    margin-bottom: 8px;
+}
+
+.page-hero-content p {
+    color: var(--text-mid);
+    font-size: 15px;
+}
+
+.page-hero-content .est-label {
+    margin: 0 auto 14px auto; /* centers the label, this rule only applies on this page, not on the index.html's version of it*/
+}
+
+/* I use this only on the "Share Your Thoughts" label on the feedback page. */
+/* The gold lines here use absolute positioning,instead of flexbox, since I want full control over their exact spacing */
+.page-hero-label {
+    display: block;
+    text-align: center;
+    width: 100%;
+    position: relative;
+}
+
+.page-hero-label::before,
+.page-hero-label::after {
+    content: '';
+    position: absolute;
+    top: 50%; /* I vertically center these lines relative to the label */
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.page-hero-label::before {
+    left: 50%;
+    transform: translateX(-160px); /* I shift this line away from the centre, to the left */
+}
+
+.page-hero-label::after {
+    right: 50%;
+    transform: translateX(160px); /* I shift this line away from the centre, to the right */
+}
+
+.our-story {
+    padding: 80px 6%;
+    background: var(--bg-main);
+}
+
+/* max-width stops my text from going too wide */
+.story-inner {
+    max-width: 800px;
+    margin: 0 auto; /* I center this block within the wider section */
+}
+
+.story-text p {
+    color: var(--text-mid);
+    font-size: 17px;
+    line-height: 1.9; /* I keep this for long paragraphs */
+    margin-bottom: 16px;
+}
+
+.timeline-section {
+    padding: 80px 6%;
+    background: var(--bg-deep);
+    text-align: center;
+}
+
+/* container holding all my timeline items */
+.timeline {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* my vertical line down the centre */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+    transform: translateX(-50%); /* I shift this back so it's centred exactly on 50% */
+}
+
+/* this is my default styling, every .t-item gets this unless :nth-child(even) below overrides it */
+.tl-item {
+    display: flex;
+    justify-content: flex-end; /* this pushes the content to sit on the left half */
+    padding-right: calc(50% + 24px);
+    margin-bottom: 32px;
+    position: relative;
+}
+
+/* the browser counts each .tl-item's position among its siblings automatically, this rule only matches the 2nd, 4th, 6th, etc, and overrides them to sit on the right half instead */
+.tl-item:nth-child(even) {
+    justify-content: flex-start; /* flips this to the right half instead */
+    padding-right: 0;
+    padding-left: calc(50% + 24px);
+}
+
+/* gold dot I place on the centre line */
+.tl-item::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 2px solid var(--bg-deep); /* I add this so there's a small gap around the dot from the line behind it */
+}
+
+/* my card holding the year and milestone */
+.tl-content {
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--gold);
+    padding: 14px 16px;
+    max-width: 220px;
+    text-align: left;
+}
+
+.tl-year {
+    color: var(--gold);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-family: var(--font-serif);
+    font-style: italic;
+}
+
+.tl-content p {
+    color: var(--text-mid);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* I use @media here to write CSS rules that only apply under a specific condition,
+   in this case max-width: 768px means everything inside this block only takes effect when the screen is 
+   768px wide or narrower, this is how I make my site responsive without writing separate pages */
+/* for mobile, I stack these vertically here so the timeline doesn't get cramped on small screens */
+@media (max-width: 768px) {
+    .tl-item,
+    .tl-item:nth-child(even) {
+        justify-content: center;
+        padding: 0 0 0 32px;
+    }
+
+    .timeline::before {
+        left: 10px;
+    }
+    .tl-item::after {
+        left: 10px;
+    }
+    .tl-content {
+        max-width: 100%;
+    }
+}
+
+.map-section {
+    padding: 80px 6%;
+    background: var(--bg-main);
+    text-align: center;
+}
+
+.map-subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+
+
+/*my elements start invisible, my script.js makes them visible once they scroll into view */
+.fade-in {
+    opacity: 0; /* I start this invisble */
+    transform: translateY(20px); /* I start this shifted slightly down from its natural position*/
+    transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.fade-in.visible {
+    opacity: 1; /* I fade this in */
+    transform: translateY(0); /* I slide this up into its natural position */
+}
+
+/* another @media block, same idea as the one above, everything in here only applies once the screen
+   drops to 768px or less, I use a second separate block instead of cramming it into the first one just to keep my mobile fixes organised by which section they block to */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* I stack these sections vertically on mobile */
+    .about-preview {
+        flex-direction: column;
+        gap: 32px;
+        padding: 48px 5%; 
+    }
+
+    .about-preview-img {
+        width: 100%;
+    }
+
+    footer {
+        gap: 32px;
+    }
+
+    .footer-col {
+        min-width: 100%;
+    }
+
+    #typewriter-text {
+        font-size: 36px;
+    }
+
+    .hero-image {
+        width: 100%;
+        opacity: 0.3;
+    }
+
+    .feedback-inner {
+        padding: 28px 22px;  
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .radio-label {
+        display: flex;
+        margin-right: 0;
+        margin-bottom: 12px;
+    }
+}
+
+/* ==== feedback form styles ==== */
+
+/* my feedback page background */
+.feedback-page {
+    padding: 56px 6% 80px;
+    background: var(--bg-main);
+    display: flex;
+    justify-content: center;
+}
+
+/* my card container around the form */
+.feedback-inner {
+    max-width: 680px;
+    width: 100%;
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold); /* I add a thicker accent specifically on the top edge */
+    border-radius: 4px;
+    padding: 40px 44px;
+}
+
+.feedback-text {
+    color: var(--text-mid);
+    font-size: 13.5px;
+    line-height: 1.7;
+    margin-bottom: 4px;
+}
+
+.feedback-note {
+    display: block;
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-bottom: 28px;
+    font-style: italic;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px; /* spacing between the two fields that sit side by side */
+    margin-bottom: 18px;
+}
+
+.form-row .form-field {
+    flex: 1; /* I make each field share the row equally */
+}
+
+.form-field {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column; /* I stack the label above the input */
+}
+
+.form-field label {
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    color: var(--text-light);
+    padding: 10px 12px;
+    font-size: 13px;
+    font-family: var(--font-sans);
+    border-radius: 3px;
+    transition: border 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: none; /* I remove the browser's default focus outline here */
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(200,136,58,0.12); /* I add a soft gold glow when focused */
+}
+
+.form-field textarea {
+    resize: vertical; /* I only let this resize up and down, not sideways */
+    font-family: var(--font-sans);
+    min-height: 100px;
+}
+
+/* I style the existing recommend radio buttions as rounded boxes here! */
+.recommend-field {
+    border: none; /* I remove the default fieldset border */
+    padding: 0;
+    margin-bottom: 24px;
+}
+
+.recommend-field legend {
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0;
+    margin-bottom: 10px;
+}
+
+.radio-label {
+    display: inline-flex;
+    flex: 1; /* I give each option an qual share of the row */
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-right: 10px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text-mid);
+    font-size: 13px;
+    cursor: pointer; /* this hints the whole box is clickable */
+    transition: all 0.2s ease;
+}
+
+.recommend-field {
+    display: flex; /* I turn the fieldset into a row so the boxes line up next to each other */
+    flex-wrap: wrap;
+    gap: 0;
+}
+
+.radio-label:hover {
+    border-color: var(--gold);
+    color: var(--text-light);
+}
+
+.radio-label input[type="radio"] {
+    accent-color: var(--gold); /* I use this to colour the radio button itself gold */
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}
+
+.form-submit {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--bg-main);
+    padding: 13px;
+    border-radius: 3px;
+    transition: background 0.25s ease, transform 0.15s ease;
+    margin-top: 4px;
+}
+
+.form-submit:hover {
+    background: var(--text-light);
+    transform: translateY(-2px); /* I add a subtle lift effect on hover */
+}

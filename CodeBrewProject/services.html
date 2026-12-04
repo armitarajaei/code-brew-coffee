@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services — Code Brew Coffee</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/component.css">
+</head>
+<body>
+
+    <!-- id="navbar" so script.js can find it for the scroll effect -->
+    <nav id="navbar">
+        <a href="index.html" class="nav-logo">
+            <img src="images/logo.png" alt="Code Brew Coffee" class="logo-img">
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html" class="active">Services & Menu</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+    </nav>
+
+    <!-- smaller banner, same pattern as about.html page-hero -->
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <span class="est-label">What We Offer</span>
+            <h1 class="fade-in">Services & Menu</h1>
+            <p class="fade-in">From your morning espresso to a full private event, crafted with care.</p>
+        </div>
+    </section>
+
+    <!-- This starts off invisible, my animateGoldLines() function in script.js adds "visible" once this scrolls into view, which makes the line grow from 0 to full width -->
+            <div class="gold-line-divider">
+                <div class="gold-line-fill">
+                </div>
+            </div>
+
+    <!-- ── SERVICE CARDS ──────────────────────────────────────────── -->
+    <!-- script.js fetches /api/services and builds the cards -->
+    <section class="services-section">
+        <div class="services-inner">
+            <div id="services-container" class="services-grid">
+                <p class="loading-text">Loading services...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- This starts off invisible, my animateGoldLines() function in script.js adds "visible" once this scrolls into view, which makes the line grow from 0 to full width -->
+            <div class="gold-line-divider">
+                <div class="gold-line-fill">
+                </div>
+            </div>
+
+    <!-- ── FULL MENU TABLE ────────────────────────────────────────── -->
+    <!-- script.js fetches /api/menu and fills the table by category -->
+    <section class="menu-section">
+        <div class="menu-inner">
+            <span class="section-label">Full Menu</span>
+            <h2 class="section-title fade-in">Everything on the Menu</h2>
+            <p class="menu-subtitle fade-in">Browse all our items below. Prices are inclusive of VAT.</p>
+
+            <!-- category filter buttons -->
+            <div class="menu-filters" id="menu-filters">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="Hot Beverages">Hot Beverages</button>
+                <button class="filter-btn" data-category="Cold Beverages">Cold Beverages</button>
+                <button class="filter-btn" data-category="Food & Pastries">Food &amp; Pastries</button>
+                <button class="filter-btn" data-category="Bakery Specials">Bakery Specials</button>
+                <button class="filter-btn" data-category="Experiences">Experiences</button>
+            </div>
+
+            <!-- table filled by script.js loadMenu() -->
+            <div class="menu-table-wrap">
+                <table class="menu-table" id="menu-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Item</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody id="menu-table-body">
+                        <tr>
+                            <td colspan="4" class="loading-text">Loading menu...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- This starts off invisible, my animateGoldLines() function in script.js adds "visible" once this scrolls into view, which makes the line grow from 0 to full width -->
+            <div class="gold-line-divider">
+                <div class="gold-line-fill">
+                </div>
+            </div>
+
+    <!-- ── BOOKING FORM ───────────────────────────────────────────── -->
+    <!-- script.js validates, server.js posts to /book and sends email -->
+    <section class="booking-section" id="booking-section">
+        <div class="booking-inner">
+            <span class="section-label">Reserve Your Spot</span>
+            <h2 class="section-title fade-in">Book a Service</h2>
+            <p class="booking-subtitle fade-in">Fill out the form below and we'll confirm your booking shortly.</p>
+
+            <!-- method="post" and action to connect to server.js -->
+            <form id="booking-form" class="booking-form fade-in" novalidate method="post" action="http://localhost:8080/book">
+
+                <div class="form-group">
+                    <label for="booking-name">Full Name</label>
+                    <!-- name="full_name" matches database column -->
+                    <input type="text" id="booking-name" name="full_name" placeholder="Your name">
+                    <span class="error-message">Please enter your full name.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="booking-email">Email</label>
+                    <!-- pattern for HTML5 email validation -->
+                    <input type="email" id="booking-email" name="email" placeholder="you@example.com"
+                        pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}">
+                    <span class="error-message">Please enter a valid email address.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="booking-phone">Phone Number</label>
+                    <!-- pattern to match UAE phone format -->
+                    <input type="tel" id="booking-phone" name="phone_number" placeholder="+971 50 000 0000"
+                        pattern="^\+971 [5]\d \d{3} \d{4}$">
+                    <span class="error-message">Please enter a valid phone number.</span>
+                </div>
+
+                <!-- branch dropdown -->
+                <div class="form-group">
+                    <label for="booking-branch">Select a Branch</label>
+                    <select id="booking-branch" name="branch_name">
+                        <option value="">-- Choose a branch --</option>
+                        <option value="d-mediacity-dubai">Media City, Dubai</option>
+                        <option value="d-downtown-dubai">Downtown Dubai, Dubai</option>
+                        <option value="d-dubaimall-dubai">Dubai Mall, Dubai</option>
+                        <option value="s-universitycity-sharjah">University City, Sharjah</option>
+                    </select>
+                    <span class="error-message">Please select a branch.</span>
+                </div>
+
+                <!-- service options -->
+                <div class="form-group">
+                    <label for="booking-service">Select a Service</label>
+                    <select id="booking-service" name="service">
+                        <option value="">-- Choose a service --</option>
+                        <option value="Corporate_Meeting">Corporate Meeting</option>
+                        <option value="Table_Reservation">Table Reservation</option>
+                        <option value="Coffee_Tasting">Coffee Tasting</option>
+                        <option value="Cake_Customization">Cake Customization</option>
+                        <option value="Private_Events">Private Events &amp; Experiences</option>
+                        <option value="Catering">Catering</option>
+                        <option value="Coding_Workshops">Coding Workshops</option>
+                    </select>
+                    <span class="error-message">Please select a service.</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="booking-date">Preferred Date</label>
+                        <!-- name="booking_date" matches database column -->
+                        <input type="date" id="booking-date" name="booking_date">
+                        <span class="error-message">Please choose a valid future date.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-time">Preferred Time</label>
+                        <!-- name="booking_time" matches database column -->
+                        <input type="time" id="booking-time" name="booking_time">
+                        <span class="error-message">Please choose a time.</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="booking-guests">Number of Guests</label>
+                    <input type="number" id="booking-guests" name="guests" min="1" max="40" placeholder="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="booking-notes">Additional Notes</label>
+                    <textarea id="booking-notes" name="notes" rows="4" placeholder="Any special requests..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-secondary booking-submit">Submit Booking</button>
+                <button type="reset" class="btn-primary booking-reset">Clear Form</button>
+                <p class="form-success-message" id="booking-success-message">
+                    Thank you! Your booking request has been received. A confirmation email will be sent shortly.
+                </p>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- This starts off invisible, my animateGoldLines() function in script.js adds "visible" once this scrolls into view, which makes the line grow from 0 to full width -->
+            <div class="gold-line-divider">
+                <div class="gold-line-fill">
+                </div>
+            </div>
+
+    <!-- promo banner -->
+    <section class="promo-section">
+        <div class="promo-inner">
+            <div class="promo-text">
+                <span class="section-label">First time with Code Brew?</span>
+                <h3 class="fade-in">Get 20% discount on your first reservation!</h3>
+            </div>
+            <a href="#booking-section" class="btn-primary fade-in">Brew a booking</a>
+        </div>
+    </section>
+
+    <!-- same footer as index.html and about.html -->
+    <footer>
+        <div class="footer-col">
+            <a href="index.html">
+                <img src="images/logo.png" alt="Code Brew Coffee" class="footer-logo">
+            </a>
+            <h4>Code Brew</h4>
+            <p>Where Code Meets Coffee</p>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services & Menu</a>
+            <a href="team.html">Team</a>
+            <a href="feedback.html">Feedback</a>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <p>info@codebrew.ae</p>
+            <p>+971 4 000 0000</p>
+        </div>
+        <div class="footer-copy">
+            &copy; 2026 Code Brew Coffee. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

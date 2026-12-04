@@ -1,0 +1,161 @@
+<!DOCTYPE html> <!-- I need this so the browser renders the page in standards mode -->
+<html lang="en"> <!-- I set this to English for the screen readers and browser tools -->   
+    
+    <head>
+        <meta charset="UTF-8"> <!-- i use this so special characters are displayed properly -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- I added this so the page scales properly on mobile -->
+        <title>Guest Review - Code Brew Coffee</title> <!-- This is basically what shows up in the browser tab -->
+        <link rel="stylesheet" href="css/style.css"> <!-- I linked my external CSS file here -->
+    </head>
+    <body>
+
+    <!-- This is the same navbar as index.html and about.html-->
+    <nav id="navbar"> <!-- I gave this an id so that script.js can find it for the scroll effect-->
+        <a href="index.html" class="nav-logo"> <!-- This is where I linked the logo back to the home page -->
+            <img src="images/logo.png" alt="Code Brew Coffee" class="logo-img">
+        </a>
+        <ul class="nav-links"> 
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services & Menu</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+    </nav>
+
+    
+    <section class="page-hero">
+        <div class="page-hero-content"> 
+            <span class="est-label page-hero-label">Share Your Thoughts</span> 
+            <h1 class="fade-in">Guest Review</h1> 
+            <p class="fade-in">Your feedback helps us brew better every day.</p>
+        </div>
+    </section>
+
+    <!-- This starts off invisible, my animateGoldLines() function in script.js adds "visible" once this scrolls into view, which makes the line grow from 0 to full width -->
+            <div class="gold-line-divider">
+                <div class="gold-line-fill">
+                </div>
+            </div>
+
+    
+            <section class="feedback-page">
+                <div class="feedback-inner fade-in"> 
+                    <br/>
+                    <p>Your feedback is valuable to us as it helps us improve our services to keep you satisfied!</p>
+                    <small> Rest assured, your feedback will be anonymously delivered! </small>
+    
+    <!--The post method should be used since we do not want the information to be displayed in the URL-->
+    <!--The action is the name of the server program we are conducting so that it can store the comment in sql database!-->
+    <form class="feedback-section" action="http://localhost:8080/submit" method="post">
+        <div class="form-row">
+        <div class="form-field">
+            <label for="branch">Cafe branch</label>
+            <select id="branch" name="branch" required>
+                <!--The "select the branch that you visited" value will be empty since it will serve no purpose to the database-->
+                <!--Here will be my selector with its values that will be in the database-->
+                <option value="">Select the branch you visited</option>
+                <option value="d-dubai-media-city">Dubai Media City, Dubai</option>
+                <option value="d-downtown-dubai">Downtown Dubai, Dubai</option>
+                <option value="d-dubai-mall">Dubai Mall,Dubai</option>
+                <option value="s-university-city">University City, Sharjah</option>
+            </select>
+        </div>
+
+        <div class="form-field">
+            <label for="visit_date">Visit date</label>
+            <!-- The required attribute is used because we need the customer to specify the date-->
+            <input type="date" id="visit_date" name="visit_date" required>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-field">
+            <label for="feedback_type">Feedback type</label>
+            <select id="feedback_type" name="feedback_type" required>
+                <option value="">Choose a topic</option>
+                <option value="general">General feedback</option>
+                <option value="service">Customer service</option>
+                <option value="food-drink">Food or drink quality</option>
+                <option value="cleanliness">Cleanliness</option>
+                <option value="order-issue">Order issue</option>
+                <option value="suggestion">Suggestion</option>
+            </select>
+        </div>
+
+        <div class="form-field">
+            <label for="rating">Overall rating</label>
+            <select id="rating" name="rating" required>
+                <option value="">Rate your experience</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Good</option>
+                <option value="3">3 - Okay</option>
+                <option value="2">2 - Needs improvement</option>
+                <option value="1">1 - Poor</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-field">
+        <label for="order_number">Order number</label>
+        <input type="text" id="order_number" name="order_number" placeholder="Optional, if you have it">
+    </div>
+
+    <div class="form-field">
+        <label for="comment">Your feedback</label>
+        <textarea id="comment" name="user_comment" rows="7" placeholder="Tell us what happened, what you enjoyed, or what we can improve." required></textarea>
+    </div>
+
+    <fieldset class="recommend-field">
+        <legend>Would you recommend Code Brew?</legend>
+
+        <label class="radio-label">
+            <input type="radio" name="would_recommend" value="yes" required>
+            Yes
+        </label>
+
+        <label class="radio-label">
+            <input type="radio" name="would_recommend" value="maybe">
+            Maybe
+        </label>
+
+        <label class="radio-label">
+            <input type="radio" name="would_recommend" value="no">
+            No
+        </label>
+    </fieldset>
+
+    <button type="submit" class="btn-secondary form-submit">Submit Feedback</button>
+</form>
+    </div>
+    </section>
+
+<footer>
+    <div class="footer-col">
+        <a href="index.html">
+            <img src="images/logo.png" alt="Code Brew Coffee" class="footer-logo">
+        </a>
+        <h4>Code Brew</h4>
+        <p>Where Code Meets Coffee</p>
+    </div>
+    <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services & Menu</a>
+        <a href="team.html">Team</a>
+        <a href="CommentForm.html">Feedback</a>
+    </div>
+    <div class="footer-col">
+        <h4>Contact</h4>
+        <p>info@codebrew.ae</p>
+        <p>+971 4 000 0000</p>
+    </div>
+    <div class="footer-copy">
+        &copy; 2026 Code Brew Coffee. All rights reserved.
+    </div>
+</footer>
+<script src="js/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team — Code Brew Coffee</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/component.css">
+</head>
+<body>
+
+    <!-- id="navbar" so script.js can find it for the scroll effect -->
+    <nav id="navbar">
+        <a href="index.html" class="nav-logo"> <!-- This is where I linked the logo back to the home page -->
+                <img src="images/logo.png" alt="Code Brew Coffee" class="logo-img">
+            </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services & Menu </a></li>
+            <li><a href="team.html" class="active">Team</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <span class="est-label">The People Behind the Vision</span>
+            <h1 class="fade-in">Meet the Team</h1>
+            <p class="fade-in">Four co-founders, one vision - to brew the perfect taste</p>
+        </div>
+    </section>
+
+    <!-- This starts off invisible, my animateGoldLines() function in script.js adds "visible" once this scrolls into view, which makes the line grow from 0 to full width -->
+            <div class="gold-line-divider">
+                <div class="gold-line-fill">
+                </div>
+            </div>
+
+    <!-- script.js fetches /api/team and builds the cards -->
+    <section class="team-section">
+        <div class="team-inner">
+            <span class="section-label">Co-Founders</span>
+            <h2 class="section-title fade-in">The Faces of Code Brew</h2>
+            <div id="team-container" class="team-grid">
+                <p class="loading-text">Loading team...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- This starts off invisible, my animateGoldLines() function in script.js adds "visible" once this scrolls into view, which makes the line grow from 0 to full width -->
+            <div class="gold-line-divider">
+                <div class="gold-line-fill">
+                </div>
+            </div>
+
+    <!-- company values strip -->
+    <section class="values-section">
+        <div class="values-inner">
+            <span class="section-label">What We Stand For</span>
+            <h2 class="section-title fade-in">Our Values</h2>
+            <div class="values-grid">
+                <div class="value-card fade-in">
+                    <div class="value-icon"><i data-lucide="leaf"></i></div> <!--replacing the emoji with an icon out of the lucide library-->
+                    <h3>Sustainability</h3>
+                    <p>Ethically sourced beans from certified farms.</p>
+                </div>
+                <div class="value-card fade-in">
+                    <div class="value-icon"><i data-lucide="handshake"></i></div>
+                    <h3>Community</h3>
+                    <p>Built by the community, brewed for the community.</p>
+                </div>
+                <div class="value-card fade-in">
+                   <div class="value-icon"><i data-lucide="sparkles"></i></div>
+                    <h3>Quality</h3>
+                    <p>only the finest ingredients every time.</p>
+                </div>
+                <div class="value-card fade-in">
+                    <div class="value-icon"><i data-lucide="lightbulb"></i></div>
+                    <h3>Innovation</h3>
+                    <p>Always experimenting with new flavours and ideas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-col">
+            <a href="index.html">
+                <img src="images/logo.png" alt="Code Brew Coffee" class="footer-logo">
+            </a>
+            <h4>Code Brew</h4>
+            <p>Where Code Meets Coffee</p>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services & Menu</a>
+            <a href="team.html">Team</a>
+            <a href="feedback.html">Feedback</a>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <p>info@codebrew.ae</p>
+            <p>+971 4 000 0000</p>
+        </div>
+        <div class="footer-copy">
+            &copy; 2026 Code Brew Coffee. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

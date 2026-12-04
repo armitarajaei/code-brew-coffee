@@ -1,0 +1,316 @@
+{
+  "history": [
+    "Code Brew, the brainchild of four computer science students, was born in 2018 in the heart of Dubai. At a time when cafes all held the same purpose, Code Brew carved out something different, a space where tech enthusiasts could pour their hearts into their code and fuel their minds at the same time.",
+    "What began as a small stall in Dubai Media City, known for its lightning-fast wifi and addictive drinks, quickly grew into something far greater. By 2020, a second branch had opened in the heart of Downtown Dubai. Two years later, a third branch found its home inside Dubai Mall, the most visited mall in the world. And in 2023, our fourth branch opened in University City, Sharjah, bringing Code Brew back to the student community that inspired it all.",
+    "Each branch has proven to be a compiler for our ideas, striving to deliver nothing but the best to our customers. Code Brew is where coffee and code intertwine to create not only the best software, but the most brilliant memories too. And with more locations on the horizon, this is only the beginning."
+  ],
+  "services": [
+    {
+      "id": 1,
+      "name": "Corporate Meeting",
+      "category": "Business",
+      "description": "Host your next corporate meeting in our private, well-equipped cafe space. We provide a professional yet relaxed atmosphere with catering options, fast Wi-Fi, and AV support.",
+      "price": "From AED 300",
+      "image": "",
+      "icon": "presentation"
+    },
+    {
+      "id": 2,
+      "name": "Table Reservation",
+      "category": "Dining",
+      "description": "Reserve your favourite spot at Code Brew ahead of time. Whether it's a casual catch-up, a study session, or a special occasion, we'll have your table ready and waiting.",
+      "price": "Free",
+      "image": "",
+      "icon": "calendar-check"
+    },
+    {
+      "id": 3,
+      "name": "Coffee Tasting",
+      "category": "Experiences",
+      "description": "Embark on a guided journey through our finest single-origin coffees. Learn to identify flavour notes, brewing methods, and what makes each bean unique, led by our head barista.",
+      "price": "From AED 150",
+      "image": "",
+      "icon": "coffee"
+    },
+    {
+      "id": 4,
+      "name": "Cake Customization",
+      "category": "Bakery",
+      "description": "Celebrate any occasion with a fully customised cake made by our in-house pastry chef. Choose your flavour, size, and design. Order at least 3 days in advance.",
+      "price": "From AED 120",
+      "image": "",
+      "icon": "cake-slice"
+    },
+    {
+      "id": 5,
+      "name": "Private Events & Experiences",
+      "category": "Events",
+      "description": "Book our cosy cafe space for private events, birthday brunches, team gatherings, or celebrations. We offer full catering packages and a warm atmosphere for up to 40 guests.",
+      "price": "From AED 500",
+      "image": "",
+      "icon": "party-popper"
+    },
+    {
+      "id": 6,
+      "name": "Catering",
+      "category": "Catering",
+      "description": "Bring Code Brew to your event. We offer flexible catering packages for corporate events, weddings, and private parties including hot drinks, cold beverages, pastries, and light meals.",
+      "price": "From AED 800",
+      "image": "",
+      "icon": "utensils"
+    },
+    {
+      "id": 7,
+      "name": "Coding Workshops",
+      "category": "Workshops",
+      "description": "Where code truly meets coffee! Join our monthly coding workshops held right here in the cafe. Suitable for beginners and intermediate learners covering web development and programming basics.",
+      "price": "From AED 100",
+      "image": "",
+      "icon": "code-xml"
+
+    }
+  ],
+  "menu": [
+    {
+      "id": 1,
+      "name": "Espresso",
+      "category": "Hot Beverages",
+      "price": "AED 12"
+    },
+    {
+      "id": 2,
+      "name": "Americano",
+      "category": "Hot Beverages",
+      "price": "AED 15"
+    },
+    {
+      "id": 3,
+      "name": "Cappuccino",
+      "category": "Hot Beverages",
+      "price": "AED 18"
+    },
+    {
+      "id": 4,
+      "name": "Latte",
+      "category": "Hot Beverages",
+      "price": "AED 18"
+    },
+    {
+      "id": 5,
+      "name": "Flat White",
+      "category": "Hot Beverages",
+      "price": "AED 18"
+    },
+    {
+      "id": 6,
+      "name": "Macchiato",
+      "category": "Hot Beverages",
+      "price": "AED 16"
+    },
+    {
+      "id": 7,
+      "name": "Mocha",
+      "category": "Hot Beverages",
+      "price": "AED 20"
+    },
+    {
+      "id": 8,
+      "name": "Matcha Latte",
+      "category": "Hot Beverages",
+      "price": "AED 22"
+    },
+    {
+      "id": 9,
+      "name": "Chai Latte",
+      "category": "Hot Beverages",
+      "price": "AED 20"
+    },
+    {
+      "id": 10,
+      "name": "Hot Chocolate",
+      "category": "Hot Beverages",
+      "price": "AED 18"
+    },
+    {
+      "id": 11,
+      "name": "Iced Americano",
+      "category": "Cold Beverages",
+      "price": "AED 18"
+    },
+    {
+      "id": 12,
+      "name": "Iced Latte",
+      "category": "Cold Beverages",
+      "price": "AED 20"
+    },
+    {
+      "id": 13,
+      "name": "Iced Matcha Latte",
+      "category": "Cold Beverages",
+      "price": "AED 24"
+    },
+    {
+      "id": 14,
+      "name": "Cold Brew",
+      "category": "Cold Beverages",
+      "price": "AED 22"
+    },
+    {
+      "id": 15,
+      "name": "Frappuccino",
+      "category": "Cold Beverages",
+      "price": "AED 25"
+    },
+    {
+      "id": 16,
+      "name": "Iced Chai Latte",
+      "category": "Cold Beverages",
+      "price": "AED 22"
+    },
+    {
+      "id": 17,
+      "name": "Smoothie",
+      "category": "Cold Beverages",
+      "price": "AED 28"
+    },
+    {
+      "id": 18,
+      "name": "Fresh Juice",
+      "category": "Cold Beverages",
+      "price": "AED 22"
+    },
+    {
+      "id": 19,
+      "name": "Butter Croissant",
+      "category": "Food & Pastries",
+      "price": "AED 14"
+    },
+    {
+      "id": 20,
+      "name": "Pain au Chocolat",
+      "category": "Food & Pastries",
+      "price": "AED 16"
+    },
+    {
+      "id": 21,
+      "name": "Banana Bread",
+      "category": "Food & Pastries",
+      "price": "AED 18"
+    },
+    {
+      "id": 22,
+      "name": "Avocado Toast",
+      "category": "Food & Pastries",
+      "price": "AED 32"
+    },
+    {
+      "id": 23,
+      "name": "Club Sandwich",
+      "category": "Food & Pastries",
+      "price": "AED 38"
+    },
+    {
+      "id": 24,
+      "name": "Eggs Benedict",
+      "category": "Food & Pastries",
+      "price": "AED 42"
+    },
+    {
+      "id": 25,
+      "name": "Granola Bowl",
+      "category": "Food & Pastries",
+      "price": "AED 28"
+    },
+    {
+      "id": 26,
+      "name": "Caesar Salad",
+      "category": "Food & Pastries",
+      "price": "AED 35"
+    },
+    {
+      "id": 27,
+      "name": "Cupcake",
+      "category": "Bakery Specials",
+      "price": "AED 18"
+    },
+    {
+      "id": 28,
+      "name": "Cheesecake Slice",
+      "category": "Bakery Specials",
+      "price": "AED 28"
+    },
+    {
+      "id": 29,
+      "name": "Brownie",
+      "category": "Bakery Specials",
+      "price": "AED 16"
+    },
+    {
+      "id": 30,
+      "name": "Custom Cake Order",
+      "category": "Bakery Specials",
+      "price": "From AED 120"
+    },
+    {
+      "id": 31,
+      "name": "Coffee Tasting Session",
+      "category": "Experiences",
+      "price": "From AED 150"
+    },
+    {
+      "id": 32,
+      "name": "Coding Workshop",
+      "category": "Experiences",
+      "price": "From AED 180"
+    },
+    {
+      "id": 33,
+      "name": "Private Event Hosting",
+      "category": "Experiences",
+      "price": "From AED 500"
+    },
+    {
+      "id": 34,
+      "name": "Corporate Meeting",
+      "category": "Experiences",
+      "price": "From AED 350"
+    },
+     {
+      "id": 35,
+      "name": "Catering",
+      "category": "Experiences",
+      "price": "From AED 800"
+    }
+    
+  ],
+  "team": [
+    {
+      "id": 1,
+      "name": "Armita Rajaei",
+      "role": "Co-Founder & CEO",
+      "bio": "Armita is the visionary behind Code Brew Cafe. With a passion for building memorable brand experiences, she leads the company's overall direction, culture, and growth strategy.",
+      "photo": "images/armita.jpeg.jpeg"
+    },
+    {
+      "id": 2,
+      "name": "Ayesha Mirajkar",
+      "role": "Co-Founder & Marketing Manager",
+      "bio": "Ayesha is responsible for showcasing everything Code Brew Cafe has to offer. From curating our services to building the team's public presence, she brings creativity and strategy together.",
+      "photo": "images/ayesha.jpeg.jpeg"
+    },
+    {
+      "id": 3,
+      "name": "Yasmina Euler",
+      "role": "Co-Founder & Customer Relations Manager",
+      "bio": "Yasmina ensures every customer feels heard and valued. She manages all customer feedback, handles enquiries, and works to build lasting relationships with our community.",
+      "photo": "images/yasmina.jpeg.png"
+    },
+    {
+      "id": 4,
+      "name": "Baran Sepehrband",
+      "role": "Co-Founder & Operations Manager",
+      "bio": "Baran keeps everything running smoothly behind the scenes. From managing daily operations to overseeing the technical systems that power our cafe, she ensures nothing falls through the cracks.",
+      "photo": "images/baran.jpeg.jpeg"
+    }
+  ]
+}
